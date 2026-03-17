@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Event registration</title>
+  <!-- Google Font for clean look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f0f4fa 0%, #e2eaf6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0, 20, 40, 0.25),
+                  inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 560px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #1f3a5f, #3e6b8f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: #4f658d;
+      font-weight: 400;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      border-left: 3px solid #7fa5c2;
+      padding-left: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1f3a5f;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.3px;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid rgba(90, 120, 150, 0.25);
+      border-radius: 2rem;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.2s ease;
+      color: #102b40;
+      font-weight: 500;
+      appearance: none; /* for custom arrow on select */
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%233e6b8f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 1.2rem;
+    }
+    input:focus, select:focus {
+      border-color: #4f80a5;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(70, 130, 180, 0.15);
+    }
+    .error-message {
+      display: block;
+      font-size: 0.8rem;
+      margin-top: 0.4rem;
+      margin-left: 0.8rem;
+      min-height: 1.2rem;
+      font-weight: 500;
+    }
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    button {
+      flex: 1 1 auto;
+      padding: 0.9rem 1.8rem;
+      border: none;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      background: white;
+      color: #1f3a5f;
+      box-shadow: 0 4px 10px rgba(50, 80, 120, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      letter-spacing: 0.3px;
+    }
+    button[type="submit"] {
+      background: #2b5f8a;
+      color: white;
+      border: none;
+      box-shadow: 0 8px 18px rgba(30, 70, 110, 0.3);
+    }
+    button[type="submit"]:hover {
+      background: #3d76a5;
+      transform: scale(1.02);
+    }
+    button[type="reset"]:hover {
+      background: #dee9f2;
+      border-color: #9bb7d4;
+    }
+    button:active {
+      transform: scale(0.98);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+      background: #a5b9ce;
+      color: #f0f5fc;
+    }
+    .success-message {
+      background: #dff0e6;
+      border-radius: 3rem;
+      padding: 1rem 1.8rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+      text-align: center;
+      border-left: 5px solid #1f7a5a;
+      color: #0b4635;
+      box-shadow: inset 0 1px 4px rgba(0,0,0,0.05);
+      font-size: 1.1rem;
+      word-break: break-word;
+    }
+    .attribution {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #7899b9;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⋆｡°✩ tech register</h2>
+    <div class="sub">choose your technical event</div>
+
+    <!-- success message placeholder -->
+    <div id="successMessage" class="success-message" style="display: none;"></div>
+
+    <!-- registration form -->
+    <form id="registrationForm">
+      <!-- participant name -->
+      <div class="form-group">
+        <label for="name">👤 participant name</label>
+        <input type="text" id="name" placeholder="e.g. Taylor Chen" autocomplete="off">
+        <span class="error-message" id="nameError"></span>
+      </div>
+
+      <!-- email -->
+      <div class="form-group">
+        <label for="email">📧 email</label>
+        <input type="email" id="email" placeholder="taylor@dev.io" autocomplete="off">
+        <span class="error-message" id="emailError"></span>
+      </div>
+
+      <!-- event name (dropdown: technical events) -->
+      <div class="form-group">
+        <label for="eventName">💻 technical event</label>
+        <select id="eventName">
+          <option value="" disabled selected>– select an event –</option>
+          <option value="AI & ML workshop">AI & ML workshop</option>
+          <option value="Hackathon 2025">Hackathon 2025</option>
+          <option value="Code sprint">Code sprint</option>
+          <option value="Cloud architecture deep dive">Cloud architecture deep dive</option>
+          <option value="Cybersecurity challenge">Cybersecurity challenge</option>
+          <option value="Tech talk: Future of web">Tech talk: Future of web</option>
+        </select>
+        <span class="error-message" id="eventError"></span>
+      </div>
+
+      <!-- mobile number -->
+      <div class="form-group">
+        <label for="mobile">📱 mobile number</label>
+        <input type="tel" id="mobile" placeholder="9876543210" autocomplete="off">
+        <span class="error-message" id="mobileError"></span>
+      </div>
+
+      <!-- buttons -->
+      <div class="button-group">
+        <button type="submit" id="submitBtn">submit registration</button>
+        <button type="reset" id="resetBtn">reset form</button>
+      </div>
+    </form>
+    <div class="attribution">jQuery · technical event dropdown</div>
+  </div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+  <script>
+    $(document).ready(function() {
+      // ----- cache DOM elements using jQuery selectors -----
+      const $form = $('#registrationForm');
+      const $name = $('#name');
+      const $email = $('#email');
+      const $event = $('#eventName');    // now a <select> (dropdown)
+      const $mobile = $('#mobile');
+      const $submitBtn = $('#submitBtn');
+      const $resetBtn = $('#resetBtn');
+      const $successDiv = $('#successMessage');
+
+      // error span selectors
+      const $nameError = $('#nameError');
+      const $emailError = $('#emailError');
+      const $eventError = $('#eventError');
+      const $mobileError = $('#mobileError');
+
+      // store original border (empty string removes inline style)
+      function resetFieldStyles() {
+        $name.css('border', '');
+        $email.css('border', '');
+        $event.css('border', '');
+        $mobile.css('border', '');
+      }
+
+      // clear all error messages and hide success
+      function clearAllMessages() {
+        $nameError.text('').css('color', '');
+        $emailError.text('').css('color', '');
+        $eventError.text('').css('color', '');
+        $mobileError.text('').css('color', '');
+        $successDiv.hide().text('').css('color', ''); // hide & clear
+      }
+
+      // enable submit button & restore original text (if disabled)
+      function enableSubmitButton() {
+        $submitBtn.prop('disabled', false).text('submit registration');
+      }
+
+      // ----- reset functionality -----
+      $resetBtn.on('click', function(e) {
+        e.preventDefault();  // prevent actual reset (we do manual)
+        
+        // clear all input fields
+        $name.val('');
+        $email.val('');
+        // reset dropdown to first disabled placeholder
+        $event.prop('selectedIndex', 0);  // selects the disabled "select an event"
+        $mobile.val('');
+
+        // remove all error messages and borders
+        clearAllMessages();
+        resetFieldStyles();
+
+        // re-enable submit button (in case it was disabled after success)
+        enableSubmitButton();
+
+        // make sure success message is hidden
+        $successDiv.hide().text('');
+      });
+
+      // ----- validation helpers -----
+      function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;  // basic email format
+        return re.test(String(email).toLowerCase());
+      }
+
+      function validateMobile(mobile) {
+        // digits only, at least 10 digits (allow spaces? we trim and remove spaces for test)
+        const digitsOnly = mobile.replace(/\s/g, '');
+        return /^\d{10,}$/.test(digitsOnly);
+      }
+
+      // main submit handler
+      $form.on('submit', function(e) {
+        e.preventDefault();  // no page reload
+
+        // step 1: clear previous errors & borders
+        clearAllMessages();
+        resetFieldStyles();
+
+        // step 2: retrieve values using jQuery .val()
+        const nameVal = $name.val().trim();
+        const emailVal = $email.val().trim();
+        const eventVal = $event.val();   // selected value (empty if placeholder)
+        const mobileVal = $mobile.val().trim();
+
+        let isValid = true;
+
+        // ----- validation (empty & format) -----
+        // participant name
+        if (nameVal === '') {
+          $nameError.text('❌ name is required').css('color', '#b13e30');
+          $name.css('border', '2px solid #b13e30');
+          isValid = false;
+        }
+
+        // email
+        if (emailVal === '') {
+          $emailError.text('❌ email cannot be empty').css('color', '#b13e30');
+          $email.css('border', '2px solid #b13e30');
+          isValid = false;
+        } else if (!validateEmail(emailVal)) {
+          $emailError.text('❌ enter a valid email (e.g. name@domain.com)').css('color', '#b13e30');
+          $email.css('border', '2px solid #b13e30');
+          isValid = false;
+        }
+
+        // event name (dropdown): check that a real event is selected (value not empty)
+        if (!eventVal || eventVal === '') {
+          $eventError.text('❌ please select a technical event').css('color', '#b13e30');
+          $event.css('border', '2px solid #b13e30');
+          isValid = false;
+        }
+
+        // mobile
+        if (mobileVal === '') {
+          $mobileError.text('❌ mobile number is required').css('color', '#b13e30');
+          $mobile.css('border', '2px solid #b13e30');
+          isValid = false;
+        } else if (!validateMobile(mobileVal)) {
+          $mobileError.text('❌ use only digits, min 10 digits').css('color', '#b13e30');
+          $mobile.css('border', '2px solid #b13e30');
+          isValid = false;
+        }
+
+        // ----- if all fields are valid -----
+        if (isValid) {
+          // display success message with name
+          const successText = `✨ Registration Successful for ${nameVal} ✨`;
+          $successDiv.text(successText).css('color', '#1b5e3f').show();
+
+          // disable submit button, change text to 'Registered'
+          $submitBtn.prop('disabled', true).text('✔ Registered');
+        } else {
+          // if invalid, hide any old success message
+          $successDiv.hide().text('');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
